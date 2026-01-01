@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Booking</title>
+</head>
+<body>
+    <input type="text" id="movie" placeholder="Enter movie name">
+<button onclick="bookTicket()">Book Ticket</button>
+
+<p id="result"></p>
+
+<script>
+  const movies = ["Avatar", "Inception", "Titanic", "Jawan"];
+
+  function bookTicket() {
+    const userMovie = document.getElementById("movie").value;
+
+    const available = movies.some(
+      movie => movie.toLowerCase() === userMovie.toLowerCase()
+    );
+
+    document.getElementById("result").innerText =
+      available ? "Ticket booked" : "Movie not available";
+  }
+</script>
+
+</body>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Managemnet System</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    .box {
+      background: white;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+    <h2>Employee Management System</h2>
+
+<div class="box">
+  <input type="text" id="name" placeholder="Employee Name">
+  <input type="text" id="role" placeholder="Role">
+  <input type="number" id="salary" placeholder="Salary">
+  <br>
+  <button onclick="addEmployee()">Add Employee</button>
+  <button onclick="removeEmployee()">Remove Employee</button>
+</div>
+
+<div class="box">
+  <button onclick="showEmployees()">Show Employees</button>
+  <button onclick="averageSalary()">Average Salary</button>
+  <button onclick="listRoles()">List Roles</button>
+  <p id="output"></p>
+</div>
+
+<script>
+  // Employee storage
+  let employees = [
+    { name: "Rahul", role: "Developer", salary: 50000 },
+    { name: "Anita", role: "Designer", salary: 45000 },
+    { name: "Vijay", role: "Developer", salary: 55000 }
+  ];
+
+  function addEmployee() {
+    let name = document.getElementById("name").value;
+    let role = document.getElementById("role").value;
+    let salary = Number(document.getElementById("salary").value);
+
+    employees.push({ name, role, salary });
+    document.getElementById("output").innerText = "Employee added successfully!";
+  }
+
+  function removeEmployee() {
+    let name = document.getElementById("name").value.toLowerCase();
+    employees = employees.filter(emp => emp.name.toLowerCase() !== name);
+    document.getElementById("output").innerText = "Employee removed!";
+  }
+
+  function averageSalary() {
+    let total = employees.reduce((sum, emp) => sum + emp.salary, 0);
+    let avg = (total / employees.length).toFixed(2);
+    document.getElementById("output").innerText =
+      "Average Salary: ₹" + avg;
+  }
+
+  function listRoles() {
+    let roles = [...new Set(employees.map(emp => emp.role))];
+    document.getElementById("output").innerText =
+      "Roles: " + roles.join(", ");
+  }
+
+  function showEmployees() {
+    let text = "Employees:\n";
+    employees.forEach(emp => {
+      text += `${emp.name} - ${emp.role} - ₹${emp.salary}\n`;
+    });
+    document.getElementById("output").innerText = text;
+  }
+</script>
+</body>
+</html>

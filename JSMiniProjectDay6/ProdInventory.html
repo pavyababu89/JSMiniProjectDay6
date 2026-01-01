@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    input, button {
+        padding: 8px;
+        margin: 5px 0;
+    }
+    ul {
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+    <h2>Product Inventory System</h2>
+
+<!-- Add Product -->
+<h3>Add Product</h3>
+<input type="text" id="productName" placeholder="Product Name">
+<input type="number" id="productQty" placeholder="Quantity">
+<button onclick="addProduct()">Add</button>
+
+<!-- Remove Product -->
+<h3>Remove Product</h3>
+<input type="text" id="removeName" placeholder="Product Name">
+<button onclick="removeProduct()">Remove</button>
+
+<!-- Inventory Display -->
+<h3>Inventory List</h3>
+<ul id="inventoryList"></ul>
+
+<script>
+let inventory = [
+    { name: "Apple", quantity: 10 },
+    { name: "Banana", quantity: 20 }
+];
+
+function displayInventory() {
+    const list = document.getElementById("inventoryList");
+    list.innerHTML = "";
+
+    inventory.forEach(product => {
+        const li = document.createElement("li");
+        li.textContent = `${product.name} - ${product.quantity}`;
+        list.appendChild(li);
+    });
+}
+
+function addProduct() {
+    const name = document.getElementById("productName").value;
+    const qty = document.getElementById("productQty").value;
+
+    if (name && qty) {
+        inventory.push({ name, quantity: Number(qty) });
+        displayInventory();
+        document.getElementById("productName").value = "";
+        document.getElementById("productQty").value = "";
+    }
+}
+
+function removeProduct() {
+    const name = document.getElementById("removeName").value;
+
+    inventory = inventory.filter(
+        product => product.name.toLowerCase() !== name.toLowerCase()
+    );
+
+    displayInventory();
+    document.getElementById("removeName").value = "";
+}
+
+// Initial display
+displayInventory();
+</script>
+</body>
+</html>

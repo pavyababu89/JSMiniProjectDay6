@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management System</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+        button {
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+        .student {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .average {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+     <h2>Student Record Management</h2>
+
+    <!-- User Input Form -->
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="age" placeholder="Age">
+    <input type="number" id="marks" placeholder="Marks">
+    <button onclick="addStudent()">Add Student</button>
+
+    <div id="studentList"></div>
+    <div class="average" id="averageMarks"></div>
+
+    <script>
+        // Store students
+        let students = [];
+
+        function addStudent() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let marks = document.getElementById("marks").value;
+
+            if (name === "" || age === "" || marks === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            // Add student object
+            students.push({
+                name: name,
+                age: Number(age),
+                marks: Number(marks)
+            });
+
+            // Clear inputs
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("marks").value = "";
+
+            displayStudents();
+        }
+
+        function displayStudents() {
+            let output = "";
+            let totalMarks = 0;
+
+            for (let i = 0; i < students.length; i++) {
+                output += `
+                    <div class="student">
+                        <p><b>Name:</b> ${students[i].name}</p>
+                        <p><b>Age:</b> ${students[i].age}</p>
+                        <p><b>Marks:</b> ${students[i].marks}</p>
+                    </div>
+                `;
+                totalMarks += students[i].marks;
+            }
+
+            let average = totalMarks / students.length;
+
+            document.getElementById("studentList").innerHTML = output;
+            document.getElementById("averageMarks").innerHTML =
+                "Class Average Marks: " + average.toFixed(2);
+        }
+    </script>
+</body>
+</html>

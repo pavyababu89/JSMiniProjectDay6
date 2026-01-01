@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Tracker</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    .box {
+      background: #fff;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 5px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+    <h2>📚 Library Book Tracker</h2>
+
+<div class="box">
+  <input type="text" id="bookTitle" placeholder="Enter book title">
+  <button onclick="borrowBook()">Borrow</button>
+  <button onclick="returnBook()">Return</button>
+</div>
+
+<div class="box">
+  <h3>Borrowed Books:</h3>
+  <ul id="borrowedList"></ul>
+</div>
+    <script>
+  // Book storage
+  let books = [
+    { title: "Harry Potter", author: "J.K. Rowling", isBorrowed: false },
+    { title: "The Alchemist", author: "Paulo Coelho", isBorrowed: false },
+    { title: "Wings of Fire", author: "A.P.J Abdul Kalam", isBorrowed: false }
+  ];
+
+  function borrowBook() {
+    let title = document.getElementById("bookTitle").value.toLowerCase();
+    let book = books.find(b => b.title.toLowerCase() === title);
+
+    if (book) {
+      book.isBorrowed = true;
+      alert("Book borrowed successfully!");
+    } else {
+      alert("Book not found!");
+    }
+    displayBorrowedBooks();
+  }
+
+  function returnBook() {
+    let title = document.getElementById("bookTitle").value.toLowerCase();
+    let book = books.find(b => b.title.toLowerCase() === title);
+
+    if (book) {
+      book.isBorrowed = false;
+      alert("Book returned successfully!");
+    } else {
+      alert("Book not found!");
+    }
+    displayBorrowedBooks();
+  }
+
+  function displayBorrowedBooks() {
+    let list = document.getElementById("borrowedList");
+    list.innerHTML = "";
+
+    let borrowedBooks = books.filter(b => b.isBorrowed);
+
+    if (borrowedBooks.length === 0) {
+      list.innerHTML = "<li>No books borrowed</li>";
+      return;
+    }
+
+    borrowedBooks.forEach(book => {
+      let li = document.createElement("li");
+      li.textContent = `${book.title} by ${book.author}`;
+      list.appendChild(li);
+    });
+  }
+
+  displayBorrowedBooks();
+</script>
+</body>
+</html>
